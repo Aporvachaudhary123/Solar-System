@@ -1,0 +1,279 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #000000;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+}
+
+/* STARS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(2px 2px at 30% 70%, #8ecfff, transparent),
+        radial-gradient(2px 2px at 60% 15%, white, transparent),
+        radial-gradient(2px 2px at 80% 65%, white, transparent),
+        radial-gradient(2px 2px at 45% 45%, #8ecfff, transparent),
+        radial-gradient(2px 2px at 90% 30%, white, transparent);
+
+    background-size: 350px 300px;
+}
+
+/* HEADING */
+
+header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding-top: 18px;
+}
+
+header h1 {
+    font-size: 36px;
+    letter-spacing: 5px;
+    color: #8dcfff;
+    text-shadow: 0 0 15px #1688ca;
+}
+
+/* HIDE SECOND HEADING */
+
+header p {
+    display: none;
+}
+
+/* SOLAR SYSTEM */
+
+.solar-system {
+    position: absolute;
+
+    width: min(76vw, 68vh, 760px);
+    aspect-ratio: 1 / 1;
+
+    top: 53%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+/* SUN */
+
+.sun {
+    position: absolute;
+
+    width: 70px;
+    height: 100px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.sun img {
+    width: 80%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: screen;
+}
+
+/* ORBIT RINGS */
+
+.orbit {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    border: 1px solid rgba(100, 180, 240, 0.45);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    animation: revolve linear infinite;
+}
+
+/* PLANET MOVEMENT */
+
+@keyframes revolve {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* PLANET POSITION */
+
+.planet {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+.planet img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: screen;
+}
+
+/* 1. MERCURY */
+
+.mercury-orbit {
+    width: 26%;
+    height: 26%;
+    animation-duration: 7s;
+}
+
+.mercury {
+    width: 23px;
+    height: 23px;
+}
+
+/* 2. VENUS */
+
+.venus-orbit {
+    width: 40%;
+    height: 40%;
+    animation-duration: 10s;
+}
+
+.venus {
+    width: 29px;
+    height: 29px;
+}
+
+/* 3. EARTH */
+
+.earth-orbit {
+    width: 54%;
+    height: 54%;
+    animation-duration: 14s;
+}
+
+.earth {
+    width: 36px;
+    height: 36px;
+}
+
+/* 4. MARS */
+
+.mars-orbit {
+    width: 68%;
+    height: 68%;
+    animation-duration: 18s;
+}
+
+.mars {
+    width: 30px;
+    height: 30px;
+}
+
+/* 5. JUPITER */
+
+.jupiter-orbit {
+    width: 80%;
+    height: 80%;
+    animation-duration: 24s;
+}
+
+.jupiter {
+    width: 55px;
+    height: 55px;
+}
+
+/* 6. SATURN */
+
+.saturn-orbit {
+    width: 94%;
+    height: 94%;
+    animation-duration: 31s;
+}
+
+.saturn {
+    width: 90px;
+    height: 68px;
+}
+
+/* 7. URANUS */
+
+.uranus-orbit {
+    width: 108%;
+    height: 108%;
+    animation-duration: 39s;
+}
+
+.uranus {
+    width: 42px;
+    height: 42px;
+}
+
+/* 8. NEPTUNE */
+
+.neptune-orbit {
+    width: 122%;
+    height: 122%;
+    animation-duration: 48s;
+}
+
+.neptune {
+    width: 42px;
+    height: 42px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    .solar-system {
+        width: min(90vw, 68vh);
+        top: 53%;
+    }
+
+    .sun {
+        width: 50px;
+        height: 30px;
+    }
+
+    .jupiter {
+        width: 38px;
+        height: 38px;
+    }
+
+    .saturn {
+        width: 60px;
+        height: 45px;
+    }
+
+    .neptune {
+        width: 30px;
+        height: 30px;
+    }
+}
